@@ -1,0 +1,14 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "2fa-vault",
+  "outputfilename": "2fa-vault",
+  "frontend:install": "bun install",
+  "frontend:build": "bun run build",
+  "frontend:dev:watcher": "bun run dev",
+  "frontend:dev:serverUrl": "auto",
+  "debounceMS": 280,
+  "author": {
+    "name": "Toby Cm",
+    "email": "toby@vsus.app"
+  }
+}

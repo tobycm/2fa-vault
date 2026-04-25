@@ -8,10 +8,12 @@ export default function TOTP({ totp }: { totp: TOTP }) {
 
   return (
     <Stack align="start" p="sm" bdrs="lg" bg="dark" w="100%" style={{ boxShadow: theme.shadows.xs }}>
-      <Group>
+      <Group w="100%" align="center">
         <Image src={google} alt="TOTP Placeholder" w={32} />
-        <Title order={2}>{totp.issuer}</Title>
-        {!!totp.label && <Title order={3}>- {totp.label}</Title>}
+        <Title lineClamp={1} w="80%" style={{ wordBreak: "break-all" }} order={2}>
+          {totp.issuer}
+          {!!totp.label && ` - ${totp.label}`}
+        </Title>
       </Group>
       <Title order={1}>123 456</Title>
     </Stack>

@@ -16,7 +16,7 @@ export default function App() {
   });
 
   return (
-    <Box id="app">
+    <Box bg="#1e1e1e" mih="100vh" w="100vw" c="antiquewhite">
       <AddTOTPModal open={addModalOpen} close={addModalControls.close} />
       <Button
         leftSection={<IconPlus />}

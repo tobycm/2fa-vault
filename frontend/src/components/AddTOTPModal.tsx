@@ -1,4 +1,4 @@
-import { Button, Group, Modal, NumberInput, PasswordInput, Stack, TextInput } from "@mantine/core";
+import { Accordion, Button, Group, Modal, NumberInput, PasswordInput, Stack, TextInput } from "@mantine/core";
 import { useForm } from "@mantine/form";
 import { notifications } from "@mantine/notifications";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -71,33 +71,41 @@ export default function AddTOTPModal({ open, close }: { open: boolean; close: ()
             <TextInput label="Issuer" placeholder="Slack, GOG, ..." w="45%" required key={form.key("issuer")} {...form.getInputProps("issuer")} />
             <TextInput label="Label" placeholder="you@me.dev" w="45%" key={form.key("label")} {...form.getInputProps("label")} />
           </Group>
-          <TextInput
-            label="Algorithm"
-            placeholder="SHA1"
-            w="100%"
-            key={form.key("algorithm")}
-            {...form.getInputProps("algorithm")}
-            defaultValue="SHA1"
-          />
 
-          <Group justify="space-between" w="100%" align="center">
-            <NumberInput
-              label="Digits"
-              placeholder="Enter number of digits"
-              w="45%"
-              required
-              key={form.key("digits")}
-              {...form.getInputProps("digits")}
-            />
-            <NumberInput
-              label="Period"
-              placeholder="Enter period in seconds"
-              w="45%"
-              required
-              key={form.key("period")}
-              {...form.getInputProps("period")}
-            />
-          </Group>
+          <Accordion variant="separated" w="100%">
+            <Accordion.Item value="advanced">
+              <Accordion.Control>Advanced Options</Accordion.Control>
+              <Accordion.Panel>
+                <TextInput
+                  label="Algorithm"
+                  placeholder="SHA1"
+                  w="100%"
+                  key={form.key("algorithm")}
+                  {...form.getInputProps("algorithm")}
+                  defaultValue="SHA1"
+                />
+
+                <Group justify="space-between" w="100%" align="center">
+                  <NumberInput
+                    label="Digits"
+                    placeholder="Enter number of digits"
+                    w="45%"
+                    required
+                    key={form.key("digits")}
+                    {...form.getInputProps("digits")}
+                  />
+                  <NumberInput
+                    label="Period"
+                    placeholder="Enter period in seconds"
+                    w="45%"
+                    required
+                    key={form.key("period")}
+                    {...form.getInputProps("period")}
+                  />
+                </Group>
+              </Accordion.Panel>
+            </Accordion.Item>
+          </Accordion>
 
           <Button type="submit" m="md">
             Add TOTP
